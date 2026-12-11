@@ -1,44 +1,649 @@
-<h1>Наше лето</h1>
+<!DOCTYPE html>
 
-<p>Мои любимые моменты</p>
+<html lang="ru">
 
-<div class="heart">♥</div>
+<head>
 
-<a href="#memories" class="hero-button">
-    Открыть воспоминания ↓
-</a>
+<meta charset="UTF-8">
 
-<h2>Мы</h2>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<p class="intro">
-    Некоторые моменты хочется сохранить навсегда.
+<title>Наше лето ❤️</title>
 
-    Я собрал фотографии, воспоминания
-    и маленькие детали, которые имеют большое значение.
-</p>
+<style>
 
-<h2>Воспоминания</h2>
+:root {
 
-<div class="timeline">
+    --bg: #120b11;
 
-    <!-- ФОТО 1 -->
+    --card: #24151f;
 
-    <div class="memory">
+    --card-light: #30202b;
 
-        <div class="memory-card">
+    --pink: #e9a6bd;
 
-            <img
-                src="img/photo_2026-12-11_19-41-10.jpg"
-                alt="Любимое фото"
-            >
+    --pink-light: #f5d5e0;
 
-            <div class="memory-info">
+    --text: #f8edf1;
 
-                <span class="memory-date">НАШИ МОМЕНТЫ</span>
+    --muted: #d3b9c5;
 
-                <h3>Любимое ❤️</h3>
+    --border: #583748;
 
-                <p>Здесь напиши свой текст о фотографии...</p>
+}
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    background: radial-gradient(ellipse at top, #321b2b 0%, transparent 55%), var(--bg);
+
+    color: var(--text);
+
+    font-family: Georgia, serif;
+
+    overflow-x: hidden;
+
+}
+
+header {
+
+    min-height: 75vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    position: relative;
+
+    animation: fadeIn 1.5s ease;
+
+}
+
+header h1 {
+
+    font-size: clamp(45px, 9vw, 85px);
+
+    font-weight: normal;
+
+    color: var(--pink-light);
+
+    margin-bottom: 20px;
+
+    text-shadow: 0 0 30px #e99ab455;
+
+}
+
+header p {
+
+    color: var(--muted);
+
+    font-size: 19px;
+
+    letter-spacing: 2px;
+
+}
+
+.heart {
+
+    color: var(--pink);
+
+    font-size: 35px;
+
+    margin-top: 30px;
+
+    animation: heartbeat 2s infinite;
+
+}
+
+.hero-button {
+
+    margin-top: 45px;
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    color: var(--text);
+
+    border: 1px solid var(--pink);
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    transition: .3s;
+
+}
+
+.hero-button:hover {
+
+    background: var(--pink);
+
+    color: #24121c;
+
+    transform: translateY(-3px);
+
+}
+
+section {
+
+    max-width: 1050px;
+
+    margin: auto;
+
+    padding: 75px 25px;
+
+}
+
+h2 {
+
+    text-align: center;
+
+    font-size: clamp(28px, 5vw, 38px);
+
+    font-weight: normal;
+
+    color: var(--pink-light);
+
+    margin-bottom: 40px;
+
+}
+
+.intro {
+
+    text-align: center;
+
+    color: var(--muted);
+
+    line-height: 2;
+
+    font-size: 18px;
+
+    max-width: 680px;
+
+    margin: auto;
+
+}
+
+/* ВРЕМЕННАЯ ЛЕНТА */
+
+.timeline {
+
+    position: relative;
+
+    max-width: 850px;
+
+    margin: 50px auto 0;
+
+    padding: 10px 0;
+
+}
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+
+    background: linear-gradient(transparent, var(--pink), var(--border), var(--pink), transparent);
+
+    top: 0;
+
+    bottom: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+}
+
+.memory {
+
+    position: relative;
+
+    width: 50%;
+
+    padding: 20px 35px;
+
+    animation: fadeUp 1s ease both;
+
+}
+
+.memory:nth-child(odd) {
+
+    left: 0;
+
+}
+
+.memory:nth-child(even) {
+
+    left: 50%;
+
+}
+
+.memory::before {
+
+    content: "♥";
+
+    position: absolute;
+
+    width: 34px;
+
+    height: 34px;
+
+    background: var(--card-light);
+
+    border: 1px solid var(--pink);
+
+    color: var(--pink);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    top: 35px;
+
+    font-size: 15px;
+
+    z-index: 2;
+
+}
+
+.memory:nth-child(odd)::before {
+
+    right: -17px;
+
+}
+
+.memory:nth-child(even)::before {
+
+    left: -17px;
+
+}
+
+.memory-card {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: transform .35s, box-shadow .35s;
+
+}
+
+.memory-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 35px #e99ab422;
+
+}
+
+.memory-card img {
+
+    width: 100%;
+
+    height: 300px;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform .5s;
+
+}
+
+.memory-card:hover img {
+
+    transform: scale(1.025);
+
+}
+
+.memory-info {
+
+    padding: 22px;
+
+}
+
+.memory-info h3 {
+
+    color: var(--pink-light);
+
+    font-size: 22px;
+
+    font-weight: normal;
+
+    margin-bottom: 13px;
+
+}
+
+.memory-info p {
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    font-size: 16px;
+
+    white-space: pre-line;
+
+}
+
+.memory-date {
+
+    color: var(--pink);
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+
+    display: block;
+
+}
+
+.separator {
+
+    text-align: center;
+
+    color: var(--pink);
+    font-size: 25px;
+
+    letter-spacing: 12px;
+
+    padding: 10px;
+
+}
+
+/* ЗАКЛЮЧИТЕЛЬНОЕ ПИСЬМО */
+
+.letter {
+
+    background: linear-gradient(145deg, #30202b, #1d121c);
+
+    border: 1px solid var(--border);
+
+    border-radius: 18px;
+
+    padding: 40px 30px;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    text-align: center;
+
+    line-height: 2.2;
+
+    color: var(--pink-light);
+
+    font-size: 17px;
+
+    box-shadow: 0 10px 40px #00000030;
+
+}
+
+.letter-heart {
+
+    font-size: 30px;
+
+    color: var(--pink);
+
+    margin-bottom: 20px;
+
+}
+
+footer {
+
+    text-align: center;
+
+    padding: 55px 20px;
+
+    color: var(--pink);
+
+    line-height: 2;
+
+    font-size: 16px;
+
+}
+
+/* АНИМАЦИИ */
+
+@keyframes fadeIn {
+
+    from { opacity: 0; }
+
+    to { opacity: 1; }
+
+}
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes heartbeat {
+
+    0%, 100% { transform: scale(1); }
+
+    50% { transform: scale(1.15); }
+
+}
+
+/* ТЕЛЕФОНЫ */
+
+@media(max-width: 700px) {
+
+    header {
+
+        min-height: 65vh;
+
+    }
+
+    section {
+
+        padding: 55px 18px;
+
+    }
+
+    .timeline::before {
+
+        left: 15px;
+
+    }
+
+    .memory,
+
+    .memory:nth-child(even),
+
+    .memory:nth-child(odd) {
+
+        width: 100%;
+
+        left: 0;
+
+        padding: 15px 0 15px 45px;
+
+    }
+
+    .memory:nth-child(odd)::before,
+
+    .memory:nth-child(even)::before {
+
+        left: -2px;
+
+        right: auto;
+
+    }
+
+    .memory-card img {
+
+        height: 250px;
+
+    }
+
+    .memory-info {
+
+        padding: 18px;
+
+    }
+
+    .letter {
+
+        padding: 30px 20px;
+
+        font-size: 16px;
+
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+
+    *::before,
+
+    *::after {
+
+        animation: none !important;
+
+        scroll-behavior: auto !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Наше лето</h1>
+
+    <p>Мои любимые моменты</p>
+
+    <div class="heart">♥</div>
+
+    <a href="#memories" class="hero-button">Открыть воспоминания ↓</a>
+
+</header>
+
+<section>
+
+    <h2>Мы</h2>
+
+    <p class="intro">
+
+        Некоторые моменты хочется сохранить навсегда.
+
+        Я собрал фотографии, воспоминания
+
+        и маленькие детали, которые имеют большое значение.
+
+    </p>
+
+</section>
+
+<section id="memories">
+
+    <h2>Воспоминания</h2>
+
+    <div class="timeline">
+
+        <!-- ФОТО 1 -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <img src="img/photo_2026-12-11_19-41-10.jpg" alt="Любимое фото">
+
+                <div class="memory-info">
+
+                    <span class="memory-date">НАШИ МОМЕНТЫ</span>
+
+                    <h3>Любимое ❤️</h3>
+
+                    <p>Здесь напиши свой текст о фотографии...</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ФОТО 2 -->
+
+        <div class="memory">
+
+            <div class="memory-card">
+
+                <img src="img/photo_2026-12-11_19-41-04.jpg" alt="Миленькое фото">
+
+                <div class="memory-info">
+
+                    <span class="memory-date">МАЛЕНЬКИЕ ДЕТАЛИ</span>
+
+                    <h3>Миленькое ❤️</h3>
+
+                    <p>Здесь напиши свою историю или воспоминание...</p>
+
+                </div>
 
             </div>
 
@@ -46,57 +651,42 @@
 
     </div>
 
+</section>
 
-    <!-- ФОТО 2 -->
+<div class="separator">♥ ♥ ♥</div>
 
-    <div class="memory">
+<section>
 
-        <div class="memory-card">
+    <h2>Конец маленького рассказа нашей большой истории</h2>
 
-            <img
-                src="img/photo_2026-12-11_19-41-04.jpg"
-                alt="Миленькое фото"
-            >
+    <div class="letter">
 
-            <div class="memory-info">
+        <div class="letter-heart">♥</div>
 
-                <span class="memory-date">МАЛЕНЬКИЕ ДЕТАЛИ</span>
+        Я хочу чтобы наши встречи, фотографии и видео остались с нами навсегда.
 
-                <h3>Миленькое ❤️</h3>
+        <br><br>
 
-                <p>Здесь напиши свою историю или воспоминание...</p>
+        Самое лучшее, что мы можем сделать - это помнить все, что нас связывает.
 
-            </div>
+        <br><br>
 
-        </div>
+        люблю тебя♥️
 
     </div>
 
-</div>
+</section>
 
-<h2>Конец маленького рассказа
-    нашей большой истории</h2>
+<footer>
 
-<div class="letter">
-
-    <div class="letter-heart">♥</div>
-
-    Я хочу чтобы наши встречи, фотографии и видео
-    остались с нами навсегда.
+    Made with love ♥️
 
     <br><br>
 
-    Самое лучшее, что мы можем сделать -
-    это помнить все, что нас связывает.
+    твой Бодя
 
-    <br><br>
+</footer>
 
-    люблю тебя♥️
+</body>
 
-</div>
-
-Made with love ♥️
-
-<br><br>
-
-твой Бодя
+</html>
