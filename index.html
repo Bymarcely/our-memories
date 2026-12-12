@@ -1002,7 +1002,25 @@ footer {
     твой Бодя
 
 </footer>
+<script>
+document.querySelectorAll('.memory-info p').forEach(p => {
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
 
+    summary.textContent = 'Читать полностью';
+
+    p.parentNode.insertBefore(details, p);
+
+    details.appendChild(summary);
+    details.appendChild(p);
+
+    details.addEventListener('toggle', () => {
+        summary.textContent = details.open
+            ? 'Свернуть'
+            : 'Читать полностью';
+    });
+});
+</script>
 </body>
 
 </html>
