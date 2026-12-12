@@ -556,7 +556,41 @@ footer {
     }
 
 }
+/* СВОРАЧИВАНИЕ ОПИСАНИЙ */
 
+.memory-info details {
+    margin-top: 15px;
+}
+
+.memory-info summary {
+    color: var(--pink);
+    cursor: pointer;
+    font-size: 15px;
+    list-style: none;
+    user-select: none;
+    padding: 8px 0;
+    transition: .3s;
+}
+
+.memory-info summary::-webkit-details-marker {
+    display: none;
+}
+
+.memory-info summary::before {
+    content: "＋ ";
+}
+
+.memory-info details[open] summary::before {
+    content: "− ";
+}
+
+.memory-info summary:hover {
+    color: var(--light);
+}
+
+.memory-info details p {
+    margin-top: 10px;
+}
 </style>
 
 </head>
